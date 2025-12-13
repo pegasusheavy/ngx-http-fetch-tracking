@@ -1,0 +1,37 @@
+---
+description: Always commit work when task is complete
+globs:
+alwaysApply: true
+---
+
+# Commit on Completion
+
+When you have completed a task or set of changes:
+
+1. **Always commit your work** before ending the conversation or moving to a new task
+2. Run `git add .` to stage all changes
+3. Commit with a **conventional commit message** following the commitlint format:
+   - `feat:` for new features
+   - `fix:` for bug fixes
+   - `docs:` for documentation
+   - `style:` for formatting changes
+   - `refactor:` for code refactoring
+   - `test:` for adding tests
+   - `build:` for build system changes
+   - `chore:` for other changes
+4. Push to the remote repository with `git push`
+
+## Example workflow
+
+```bash
+git add .
+git commit -m "feat: add new upload progress feature"
+git push
+```
+
+## Important
+
+- Never leave uncommitted changes at the end of a task
+- If the pre-commit or pre-push hooks fail, fix the issues before completing
+- Use lowercase for commit message subjects
+- Keep commit messages under 100 characters
