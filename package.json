@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Angular library providing upload progress tracking for the Fetch API backend",
   "main": "dist/index.js",
+  "private": false,
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
   "exports": {
@@ -41,6 +42,9 @@
     "url": "https://github.com/pegasusheavy/ngx-http-fetch-tracking/issues"
   },
   "packageManager": "pnpm@10.18.0",
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "@angular/common": ">=17.0.0",
     "@angular/core": ">=17.0.0",
@@ -52,6 +56,7 @@
     "@angular/core": "^19.0.0",
     "@commitlint/cli": "^20.2.0",
     "@commitlint/config-conventional": "^20.2.0",
+    "@swc/core": "^1.15.4",
     "@vitest/coverage-v8": "^2.1.9",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
