@@ -1,0 +1,273 @@
+---
+description: Angular 17+ development standards and best practices
+globs:
+  - "**/*.ts"
+  - "**/*.html"
+  - "**/*.component.ts"
+  - "**/*.service.ts"
+  - "**/*.directive.ts"
+  - "**/*.pipe.ts"
+alwaysApply: false
+---
+
+# Angular 17+ Standards
+
+Follow these modern Angular best practices when writing Angular code.
+
+## Standalone Components (Default)
+
+Always use standalone components, directives, and pipes. NgModules are legacy.
+
+```typescript
+// ✅ Good - Standalone component
+@Component({
+  selector: 'app-example',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  template: `...`,
+})
+export class ExampleComponent {}
+
+// ❌ Bad - NgModule-based component
+@Component({
+  selector: 'app-example',
+  template: `...`,
+})
+export class ExampleComponent {}
+
+@NgModule({
+  declarations: [ExampleComponent],
+  imports: [CommonModule],
+})
+export class ExampleModule {}
+```
+
+## Signals (Preferred State Management)
+
+Use signals for reactive state instead of BehaviorSubject or component properties.
+
+```typescript
+// ✅ Good - Signals
+export class UserComponent {
+  name = signal('');
+  count = signal(0);
+  
+  // Computed values
+  displayName = computed(() => `User: ${this.name()}`);
+  
+  // Update signal
+  increment() {
+    this.count.update(c => c + 1);
+  }
+}
+
+// ❌ Bad - Traditional properties with manual change detection
+export class UserComponent {
+  name = '';
+  count = 0;
+}
+```
+
+## Control Flow Syntax (Built-in)
+
+Use the new built-in control flow syntax instead of structural directives.
+
+```typescript
+// ✅ Good - New control flow
+@Component({
+  template: `
+    @if (isLoggedIn()) {
+      <app-dashboard />
+    } @else {
+      <app-login />
+    }
+
+    @for (item of items(); track item.id) {
+      <app-item [data]="item" />
+    } @empty {
+      <p>No items found</p>
+    }
+
+    @switch (status()) {
+      @case ('loading') { <app-spinner /> }
+      @case ('error') { <app-error /> }
+      @default { <app-content /> }
+    }
+  `,
+})
+
+// ❌ Bad - Structural directives
+@Component({
+  template: `
+    <app-dashboard *ngIf="isLoggedIn; else loginTpl" />
+    <ng-template #loginTpl><app-login /></ng-template>
+
+    <app-item *ngFor="let item of items; trackBy: trackById" [data]="item" />
+  `,
+})
+```
+
+## Dependency Injection
+
+Use `inject()` function instead of constructor injection.
+
+```typescript
+// ✅ Good - inject() function
+export class UserService {
+  private http = inject(HttpClient);
+  private router = inject(Router);
+}
+
+// ❌ Bad - Constructor injection
+export class UserService {
+  constructor(
+    private http: HttpClient,
+    private router: Router
+  ) {}
+}
+```
+
+## Application Configuration
+
+Use `ApplicationConfig` and functional providers.
+
+```typescript
+// ✅ Good - Functional providers
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
+    provideAnimationsAsync(),
+  ],
+};
+
+// Bootstrap
+bootstrapApplication(AppComponent, appConfig);
+```
+
+## Typed Reactive Forms
+
+Always use typed forms with strict typing.
+
+```typescript
+// ✅ Good - Typed forms
+interface LoginForm {
+  email: FormControl<string>;
+  password: FormControl<string>;
+}
+
+export class LoginComponent {
+  form = new FormGroup<LoginForm>({
+    email: new FormControl('', { nonNullable: true }),
+    password: new FormControl('', { nonNullable: true }),
+  });
+}
+```
+
+## Input/Output Signals (Angular 17.1+)
+
+Use signal-based inputs and outputs.
+
+```typescript
+// ✅ Good - Signal inputs/outputs (Angular 17.1+)
+export class ItemComponent {
+  // Required input
+  item = input.required<Item>();
+  
+  // Optional input with default
+  disabled = input(false);
+  
+  // Output
+  selected = output<Item>();
+  
+  onSelect() {
+    this.selected.emit(this.item());
+  }
+}
+
+// ❌ Bad - Decorator-based
+export class ItemComponent {
+  @Input() item!: Item;
+  @Input() disabled = false;
+  @Output() selected = new EventEmitter<Item>();
+}
+```
+
+## Deferrable Views
+
+Use `@defer` for lazy loading components.
+
+```typescript
+@Component({
+  template: `
+    @defer (on viewport) {
+      <app-heavy-component />
+    } @loading {
+      <app-skeleton />
+    } @error {
+      <p>Failed to load</p>
+    }
+  `,
+})
+```
+
+## HttpClient Best Practices
+
+Use functional interceptors and the Fetch backend.
+
+```typescript
+// Functional interceptor
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const token = inject(AuthService).token();
+  
+  if (token) {
+    req = req.clone({
+      setHeaders: { Authorization: `Bearer ${token}` },
+    });
+  }
+  
+  return next(req);
+};
+
+// Configuration
+provideHttpClient(
+  withFetch(),
+  withInterceptors([authInterceptor, loggingInterceptor])
+)
+```
+
+## File Naming Conventions
+
+- Components: `feature-name.component.ts`
+- Services: `feature-name.service.ts`
+- Directives: `feature-name.directive.ts`
+- Pipes: `feature-name.pipe.ts`
+- Guards: `feature-name.guard.ts`
+- Interceptors: `feature-name.interceptor.ts`
+- Models/Interfaces: `feature-name.model.ts`
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── core/           # Singleton services, guards, interceptors
+│   ├── shared/         # Shared components, directives, pipes
+│   ├── features/       # Feature modules (lazy-loaded)
+│   │   └── feature-name/
+│   │       ├── components/
+│   │       ├── services/
+│   │       └── feature-name.routes.ts
+│   ├── app.component.ts
+│   ├── app.config.ts
+│   └── app.routes.ts
+├── environments/
+└── main.ts
+```
+
+## Testing
+
+- Use `TestBed.configureTestingModule` with standalone components
+- Prefer `ComponentFixture` for component tests
+- Mock services with `jasmine.createSpyObj` or `jest.fn()`
+- Use `provideHttpClientTesting()` for HTTP tests
