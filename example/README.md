@@ -1,35 +1,40 @@
-# ngx-http-fetch-tracking Example
+# ngx-http-fetch-tracking Demo
 
-This is an example Angular application demonstrating the `ngx-http-fetch-tracking` library.
+This is the demo application for `ngx-http-fetch-tracking`, deployed to GitHub Pages.
 
-## Prerequisites
+**Live Demo:** https://pegasusheavy.github.io/ngx-http-fetch-tracking/
 
-Make sure you've built the main library first:
+## Features Demonstrated
+
+- **Random Data Upload**: Generate and upload random binary data of various sizes
+- **Real-time Progress**: Watch the progress bar and speed indicator as data streams
+- **Multiple Uploads**: Queue multiple uploads and track each independently
+- **Integration Examples**: See the exact code needed to integrate the library
+
+## Running Locally
 
 ```bash
-# From the root directory
+# From the repository root
 pnpm install
 pnpm build
-```
 
-## Running the Example
-
-```bash
+# Then run the example
 cd example
 pnpm install
 pnpm start
 ```
 
-Then open http://localhost:4200 in your browser.
+Open http://localhost:4200 in your browser.
 
-## What's Demonstrated
+## Building for Production
 
-- **File Upload with Progress**: Drag & drop or select a file to upload
-- **Real-time Progress Tracking**: Watch the progress bar update as bytes are streamed
-- **Integration Pattern**: See how to configure `withFetchProgress()` with Angular's `provideHttpClient()`
+```bash
+cd example
+pnpm build
+```
 
-## Key Files
+The built files will be in `dist/example/browser/`.
 
-- `src/app/app.config.ts` - Shows how to configure the providers
-- `src/app/app.component.ts` - Demonstrates using HttpClient with progress events
+## Deployment
 
+This demo is automatically deployed to GitHub Pages when changes are pushed to the `main` branch. See `.github/workflows/gh-pages.yml` for the deployment configuration.

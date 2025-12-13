@@ -24,7 +24,8 @@
               }
             ],
             "styles": ["src/styles.css"],
-            "scripts": []
+            "scripts": [],
+            "baseHref": "/ngx-http-fetch-tracking/"
           },
           "configurations": {
             "production": {
@@ -45,7 +46,8 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "baseHref": "/"
             }
           },
           "defaultConfiguration": "production"
@@ -66,4 +68,3 @@
     }
   }
 }
-
