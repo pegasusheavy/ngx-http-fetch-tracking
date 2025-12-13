@@ -6,10 +6,7 @@ export {
 } from './fetch-progress-backend';
 
 // Provider functions
-export {
-  withFetchProgress,
-  provideFetchProgressBackend,
-} from './providers';
+export { withFetchProgress, provideFetchProgressBackend } from './providers';
 
 // Stream utilities (exported for advanced usage)
 export {
@@ -19,4 +16,3 @@ export {
   wrapStreamWithProgress,
   getBodySize,
 } from './stream-progress';
-

@@ -12,11 +12,7 @@ import {
   HttpHeaderResponse,
 } from '@angular/common/http';
 import { Observable, Observer } from 'rxjs';
-import {
-  createProgressStream,
-  getBodySize,
-  wrapStreamWithProgress,
-} from './stream-progress';
+import { createProgressStream, getBodySize, wrapStreamWithProgress } from './stream-progress';
 
 /**
  * Configuration options for FetchProgressBackend
@@ -123,11 +119,7 @@ export class FetchProgressBackend implements HttpBackend {
     } as HttpHeaderResponse);
 
     // Handle response body with download progress
-    const responseBody = await this.handleResponseBody(
-      request,
-      response,
-      observer
-    );
+    const responseBody = await this.handleResponseBody(request, response, observer);
 
     // Emit final response
     observer.next(
@@ -260,9 +252,7 @@ export class FetchProgressBackend implements HttpBackend {
     });
 
     return new HttpHeaders(
-      Object.fromEntries(
-        Object.entries(headerMap).map(([k, v]) => [k, v.join(', ')])
-      )
+      Object.fromEntries(Object.entries(headerMap).map(([k, v]) => [k, v.join(', ')]))
     );
   }
 
@@ -346,16 +336,10 @@ export class FetchProgressBackend implements HttpBackend {
     }
   }
 
-  private parseResponseBody(
-    data: Uint8Array,
-    responseType: string
-  ): unknown {
+  private parseResponseBody(data: Uint8Array, responseType: string): unknown {
     switch (responseType) {
       case 'arraybuffer':
-        return data.buffer.slice(
-          data.byteOffset,
-          data.byteOffset + data.byteLength
-        );
+        return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
       case 'blob':
         return new Blob([data as BlobPart]);
       case 'text':
@@ -383,4 +367,3 @@ export function createFetchProgressBackend(
 ): FetchProgressBackend {
   return new FetchProgressBackend(config);
 }
-

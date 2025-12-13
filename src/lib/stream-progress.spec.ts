@@ -156,9 +156,7 @@ describe('stream-progress', () => {
       expect(lastEvent.total).toBe(13);
 
       // Verify data integrity
-      const combined = new Uint8Array(
-        chunks.reduce((acc, chunk) => acc + chunk.length, 0)
-      );
+      const combined = new Uint8Array(chunks.reduce((acc, chunk) => acc + chunk.length, 0));
       let offset = 0;
       for (const chunk of chunks) {
         combined.set(chunk, offset);
@@ -191,9 +189,7 @@ describe('stream-progress', () => {
 
       // Loaded values should be monotonically increasing
       for (let i = 1; i < progressEvents.length; i++) {
-        expect(progressEvents[i].loaded).toBeGreaterThanOrEqual(
-          progressEvents[i - 1].loaded
-        );
+        expect(progressEvents[i].loaded).toBeGreaterThanOrEqual(progressEvents[i - 1].loaded);
       }
 
       // Check specific progress values
@@ -431,11 +427,7 @@ describe('stream-progress', () => {
     });
 
     it('should handle multiple chunks', async () => {
-      const chunks = [
-        new Uint8Array([1, 2]),
-        new Uint8Array([3, 4]),
-        new Uint8Array([5]),
-      ];
+      const chunks = [new Uint8Array([1, 2]), new Uint8Array([3, 4]), new Uint8Array([5])];
 
       let chunkIndex = 0;
       const sourceStream = new ReadableStream({

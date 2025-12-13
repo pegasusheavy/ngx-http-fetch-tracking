@@ -8,4 +8,3 @@ export default defineConfig({
   clean: true,
   external: ['@angular/core', '@angular/common', 'rxjs'],
 });
-

@@ -1,0 +1,8 @@
+dist/
+coverage/
+node_modules/
+example/node_modules/
+example/dist/
+example/.angular/
+pnpm-lock.yaml
+

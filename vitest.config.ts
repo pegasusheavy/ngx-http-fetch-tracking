@@ -10,10 +10,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'html', 'lcov'],
       include: ['src/lib/**/*.ts'],
-      exclude: [
-        'src/lib/**/*.spec.ts',
-        'src/lib/index.ts',
-      ],
+      exclude: ['src/lib/**/*.spec.ts', 'src/lib/index.ts'],
       thresholds: {
         statements: 85,
         branches: 80,
@@ -23,4 +20,3 @@ export default defineConfig({
     },
   },
 });
-

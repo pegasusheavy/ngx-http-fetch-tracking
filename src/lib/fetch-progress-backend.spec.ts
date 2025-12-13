@@ -54,9 +54,9 @@ function createMockResponse(options: {
     redirected: false,
     type: 'basic',
     clone: vi.fn(),
-    arrayBuffer: vi.fn().mockResolvedValue(
-      bodyText ? new TextEncoder().encode(bodyText).buffer : new ArrayBuffer(0)
-    ),
+    arrayBuffer: vi
+      .fn()
+      .mockResolvedValue(bodyText ? new TextEncoder().encode(bodyText).buffer : new ArrayBuffer(0)),
     blob: vi.fn().mockResolvedValue(bodyBlob),
     formData: vi.fn(),
     json: vi.fn().mockImplementation(async () => {
@@ -112,9 +112,7 @@ describe('FetchProgressBackend', () => {
 
   describe('handle', () => {
     it('should make a GET request', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: { data: 'test' } })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: { data: 'test' } }));
 
       const request = new HttpRequest('GET', 'https://example.com/api');
       const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
@@ -134,9 +132,7 @@ describe('FetchProgressBackend', () => {
     });
 
     it('should make a POST request with JSON body', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: { success: true } })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: { success: true } }));
 
       const request = new HttpRequest('POST', 'https://example.com/api', {
         name: 'test',
@@ -156,9 +152,7 @@ describe('FetchProgressBackend', () => {
     });
 
     it('should make a POST request with string body', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: 'response' })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: 'response' }));
 
       const request = new HttpRequest('POST', 'https://example.com/api', 'plain text');
       await firstValueFrom(backend.handle(request).pipe(toArray()));
@@ -168,9 +162,7 @@ describe('FetchProgressBackend', () => {
     });
 
     it('should make a POST request with FormData body', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: { uploaded: true } })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: { uploaded: true } }));
 
       const formData = new FormData();
       formData.append('file', 'content');
@@ -183,9 +175,7 @@ describe('FetchProgressBackend', () => {
     });
 
     it('should make a POST request with Blob body', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: { uploaded: true } })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: { uploaded: true } }));
 
       const blob = new Blob(['content'], { type: 'text/plain' });
       const request = new HttpRequest('POST', 'https://example.com/api', blob);
@@ -196,9 +186,7 @@ describe('FetchProgressBackend', () => {
     });
 
     it('should make a POST request with ArrayBuffer body', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: { uploaded: true } })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: { uploaded: true } }));
 
       const buffer = new ArrayBuffer(10);
       const request = new HttpRequest('POST', 'https://example.com/api', buffer);
@@ -209,9 +197,7 @@ describe('FetchProgressBackend', () => {
     });
 
     it('should make a POST request with URLSearchParams body', async () => {
-      mockFetch.mockResolvedValue(
-        createMockResponse({ body: { success: true } })
-      );
+      mockFetch.mockResolvedValue(createMockResponse({ body: { success: true } }));
 
       const params = new URLSearchParams({ key: 'value' });
       const request = new HttpRequest('POST', 'https://example.com/api', params);
@@ -246,7 +232,7 @@ describe('FetchProgressBackend', () => {
 
       const headers = new HttpHeaders({
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer token123',
+        Authorization: 'Bearer token123',
       });
       const request = new HttpRequest('GET', 'https://example.com/api', null, {
         headers,
@@ -296,9 +282,7 @@ describe('FetchProgressBackend', () => {
 
       const request = new HttpRequest('GET', 'https://example.com/api');
 
-      await expect(
-        firstValueFrom(backend.handle(request))
-      ).rejects.toMatchObject({
+      await expect(firstValueFrom(backend.handle(request))).rejects.toMatchObject({
         status: 0,
         statusText: 'Unknown Error',
       });
@@ -353,9 +337,7 @@ describe('FetchProgressBackend', () => {
 
       const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
 
-      const uploadProgressEvents = events.filter(
-        (e) => e.type === HttpEventType.UploadProgress
-      );
+      const uploadProgressEvents = events.filter((e) => e.type === HttpEventType.UploadProgress);
 
       expect(uploadProgressEvents.length).toBeGreaterThan(0);
     });
@@ -370,9 +352,7 @@ describe('FetchProgressBackend', () => {
 
       const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
 
-      const uploadProgressEvents = events.filter(
-        (e) => e.type === HttpEventType.UploadProgress
-      );
+      const uploadProgressEvents = events.filter((e) => e.type === HttpEventType.UploadProgress);
 
       expect(uploadProgressEvents.length).toBe(0);
     });
@@ -387,9 +367,7 @@ describe('FetchProgressBackend', () => {
 
       const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
 
-      const uploadProgressEvents = events.filter(
-        (e) => e.type === HttpEventType.UploadProgress
-      );
+      const uploadProgressEvents = events.filter((e) => e.type === HttpEventType.UploadProgress);
 
       expect(uploadProgressEvents.length).toBe(0);
     });
@@ -404,9 +382,7 @@ describe('FetchProgressBackend', () => {
 
       const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
 
-      const uploadProgressEvents = events.filter(
-        (e) => e.type === HttpEventType.UploadProgress
-      );
+      const uploadProgressEvents = events.filter((e) => e.type === HttpEventType.UploadProgress);
 
       expect(uploadProgressEvents[0]).toMatchObject({
         type: HttpEventType.UploadProgress,
@@ -648,195 +624,193 @@ describe('FetchProgressBackend', () => {
 });
 
 describe('download progress with parseResponseBody', () => {
-    it('should parse arraybuffer response during download progress tracking', async () => {
-      const backend = new FetchProgressBackend({ trackDownloadProgress: true });
-      const responseData = new Uint8Array([1, 2, 3, 4, 5]);
+  it('should parse arraybuffer response during download progress tracking', async () => {
+    const backend = new FetchProgressBackend({ trackDownloadProgress: true });
+    const responseData = new Uint8Array([1, 2, 3, 4, 5]);
 
-      // Create a mock response with streaming body and content-length
-      const mockResponse = {
-        ok: true,
-        status: 200,
-        statusText: 'OK',
-        headers: new Headers({ 'content-length': '5' }),
-        url: 'https://example.com/api',
-        body: new ReadableStream({
-          start(controller) {
-            controller.enqueue(responseData);
-            controller.close();
-          },
-        }),
-      } as Response;
+    // Create a mock response with streaming body and content-length
+    const mockResponse = {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Headers({ 'content-length': '5' }),
+      url: 'https://example.com/api',
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(responseData);
+          controller.close();
+        },
+      }),
+    } as Response;
 
-      mockFetch.mockResolvedValue(mockResponse);
+    mockFetch.mockResolvedValue(mockResponse);
 
-      const request = new HttpRequest('GET', 'https://example.com/api', null, {
-        responseType: 'arraybuffer',
-        reportProgress: true,
-      });
-
-      const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
-
-      const downloadProgressEvents = events.filter(
-        (e) => e.type === HttpEventType.DownloadProgress
-      );
-      expect(downloadProgressEvents.length).toBeGreaterThan(0);
-
-      const responseEvent = events.find((e) => e.type === HttpEventType.Response);
-      expect(responseEvent).toBeDefined();
+    const request = new HttpRequest('GET', 'https://example.com/api', null, {
+      responseType: 'arraybuffer',
+      reportProgress: true,
     });
 
-    it('should parse blob response during download progress tracking', async () => {
-      const backend = new FetchProgressBackend({ trackDownloadProgress: true });
-      const responseData = new Uint8Array([10, 20, 30]);
+    const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
 
-      const mockResponse = {
-        ok: true,
-        status: 200,
-        statusText: 'OK',
-        headers: new Headers({ 'content-length': '3' }),
-        url: 'https://example.com/api',
-        body: new ReadableStream({
-          start(controller) {
-            controller.enqueue(responseData);
-            controller.close();
-          },
-        }),
-      } as Response;
+    const downloadProgressEvents = events.filter((e) => e.type === HttpEventType.DownloadProgress);
+    expect(downloadProgressEvents.length).toBeGreaterThan(0);
 
-      mockFetch.mockResolvedValue(mockResponse);
-
-      const request = new HttpRequest('GET', 'https://example.com/api', null, {
-        responseType: 'blob',
-        reportProgress: true,
-      });
-
-      const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
-      const responseEvent = events.find((e) => e.type === HttpEventType.Response);
-      expect(responseEvent).toBeDefined();
-    });
-
-    it('should parse text response during download progress tracking', async () => {
-      const backend = new FetchProgressBackend({ trackDownloadProgress: true });
-      const text = 'Hello World';
-      const responseData = new TextEncoder().encode(text);
-
-      const mockResponse = {
-        ok: true,
-        status: 200,
-        statusText: 'OK',
-        headers: new Headers({ 'content-length': String(responseData.length) }),
-        url: 'https://example.com/api',
-        body: new ReadableStream({
-          start(controller) {
-            controller.enqueue(responseData);
-            controller.close();
-          },
-        }),
-      } as Response;
-
-      mockFetch.mockResolvedValue(mockResponse);
-
-      const request = new HttpRequest('GET', 'https://example.com/api', null, {
-        responseType: 'text',
-        reportProgress: true,
-      });
-
-      const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
-      const responseEvent = events.find((e) => e.type === HttpEventType.Response);
-      expect(responseEvent).toBeDefined();
-    });
-
-    it('should parse JSON response during download progress tracking', async () => {
-      const backend = new FetchProgressBackend({ trackDownloadProgress: true });
-      const json = { key: 'value' };
-      const responseData = new TextEncoder().encode(JSON.stringify(json));
-
-      const mockResponse = {
-        ok: true,
-        status: 200,
-        statusText: 'OK',
-        headers: new Headers({ 'content-length': String(responseData.length) }),
-        url: 'https://example.com/api',
-        body: new ReadableStream({
-          start(controller) {
-            controller.enqueue(responseData);
-            controller.close();
-          },
-        }),
-      } as Response;
-
-      mockFetch.mockResolvedValue(mockResponse);
-
-      const request = new HttpRequest('GET', 'https://example.com/api', null, {
-        responseType: 'json',
-        reportProgress: true,
-      });
-
-      const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
-      const responseEvent = events.find((e) => e.type === HttpEventType.Response);
-      expect(responseEvent).toBeDefined();
-    });
-
-    it('should return text when JSON parse fails during download progress tracking', async () => {
-      const backend = new FetchProgressBackend({ trackDownloadProgress: true });
-      const invalidJson = 'not valid json';
-      const responseData = new TextEncoder().encode(invalidJson);
-
-      const mockResponse = {
-        ok: true,
-        status: 200,
-        statusText: 'OK',
-        headers: new Headers({ 'content-length': String(responseData.length) }),
-        url: 'https://example.com/api',
-        body: new ReadableStream({
-          start(controller) {
-            controller.enqueue(responseData);
-            controller.close();
-          },
-        }),
-      } as Response;
-
-      mockFetch.mockResolvedValue(mockResponse);
-
-      const request = new HttpRequest('GET', 'https://example.com/api', null, {
-        responseType: 'json',
-        reportProgress: true,
-      });
-
-      const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
-      const responseEvent = events.find((e) => e.type === HttpEventType.Response);
-      expect(responseEvent).toBeDefined();
-    });
-
-    it('should return null for empty response during download progress tracking', async () => {
-      const backend = new FetchProgressBackend({ trackDownloadProgress: true });
-      const responseData = new Uint8Array(0);
-
-      const mockResponse = {
-        ok: true,
-        status: 200,
-        statusText: 'OK',
-        headers: new Headers({ 'content-length': '0' }),
-        url: 'https://example.com/api',
-        body: new ReadableStream({
-          start(controller) {
-            controller.close();
-          },
-        }),
-      } as Response;
-
-      mockFetch.mockResolvedValue(mockResponse);
-
-      const request = new HttpRequest('GET', 'https://example.com/api', null, {
-        responseType: 'json',
-        reportProgress: true,
-      });
-
-      const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
-      const responseEvent = events.find((e) => e.type === HttpEventType.Response);
-      expect(responseEvent).toBeDefined();
-    });
+    const responseEvent = events.find((e) => e.type === HttpEventType.Response);
+    expect(responseEvent).toBeDefined();
   });
+
+  it('should parse blob response during download progress tracking', async () => {
+    const backend = new FetchProgressBackend({ trackDownloadProgress: true });
+    const responseData = new Uint8Array([10, 20, 30]);
+
+    const mockResponse = {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Headers({ 'content-length': '3' }),
+      url: 'https://example.com/api',
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(responseData);
+          controller.close();
+        },
+      }),
+    } as Response;
+
+    mockFetch.mockResolvedValue(mockResponse);
+
+    const request = new HttpRequest('GET', 'https://example.com/api', null, {
+      responseType: 'blob',
+      reportProgress: true,
+    });
+
+    const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
+    const responseEvent = events.find((e) => e.type === HttpEventType.Response);
+    expect(responseEvent).toBeDefined();
+  });
+
+  it('should parse text response during download progress tracking', async () => {
+    const backend = new FetchProgressBackend({ trackDownloadProgress: true });
+    const text = 'Hello World';
+    const responseData = new TextEncoder().encode(text);
+
+    const mockResponse = {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Headers({ 'content-length': String(responseData.length) }),
+      url: 'https://example.com/api',
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(responseData);
+          controller.close();
+        },
+      }),
+    } as Response;
+
+    mockFetch.mockResolvedValue(mockResponse);
+
+    const request = new HttpRequest('GET', 'https://example.com/api', null, {
+      responseType: 'text',
+      reportProgress: true,
+    });
+
+    const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
+    const responseEvent = events.find((e) => e.type === HttpEventType.Response);
+    expect(responseEvent).toBeDefined();
+  });
+
+  it('should parse JSON response during download progress tracking', async () => {
+    const backend = new FetchProgressBackend({ trackDownloadProgress: true });
+    const json = { key: 'value' };
+    const responseData = new TextEncoder().encode(JSON.stringify(json));
+
+    const mockResponse = {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Headers({ 'content-length': String(responseData.length) }),
+      url: 'https://example.com/api',
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(responseData);
+          controller.close();
+        },
+      }),
+    } as Response;
+
+    mockFetch.mockResolvedValue(mockResponse);
+
+    const request = new HttpRequest('GET', 'https://example.com/api', null, {
+      responseType: 'json',
+      reportProgress: true,
+    });
+
+    const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
+    const responseEvent = events.find((e) => e.type === HttpEventType.Response);
+    expect(responseEvent).toBeDefined();
+  });
+
+  it('should return text when JSON parse fails during download progress tracking', async () => {
+    const backend = new FetchProgressBackend({ trackDownloadProgress: true });
+    const invalidJson = 'not valid json';
+    const responseData = new TextEncoder().encode(invalidJson);
+
+    const mockResponse = {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Headers({ 'content-length': String(responseData.length) }),
+      url: 'https://example.com/api',
+      body: new ReadableStream({
+        start(controller) {
+          controller.enqueue(responseData);
+          controller.close();
+        },
+      }),
+    } as Response;
+
+    mockFetch.mockResolvedValue(mockResponse);
+
+    const request = new HttpRequest('GET', 'https://example.com/api', null, {
+      responseType: 'json',
+      reportProgress: true,
+    });
+
+    const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
+    const responseEvent = events.find((e) => e.type === HttpEventType.Response);
+    expect(responseEvent).toBeDefined();
+  });
+
+  it('should return null for empty response during download progress tracking', async () => {
+    const backend = new FetchProgressBackend({ trackDownloadProgress: true });
+    const responseData = new Uint8Array(0);
+
+    const mockResponse = {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      headers: new Headers({ 'content-length': '0' }),
+      url: 'https://example.com/api',
+      body: new ReadableStream({
+        start(controller) {
+          controller.close();
+        },
+      }),
+    } as Response;
+
+    mockFetch.mockResolvedValue(mockResponse);
+
+    const request = new HttpRequest('GET', 'https://example.com/api', null, {
+      responseType: 'json',
+      reportProgress: true,
+    });
+
+    const events = await firstValueFrom(backend.handle(request).pipe(toArray()));
+    const responseEvent = events.find((e) => e.type === HttpEventType.Response);
+    expect(responseEvent).toBeDefined();
+  });
+});
 
 describe('createFetchProgressBackend', () => {
   it('should create a FetchProgressBackend instance', () => {
@@ -853,4 +827,3 @@ describe('createFetchProgressBackend', () => {
     expect(backend).toBeInstanceOf(FetchProgressBackend);
   });
 });
-

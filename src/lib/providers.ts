@@ -1,9 +1,6 @@
 import { HttpBackend } from '@angular/common/http';
 import { Provider, EnvironmentProviders, makeEnvironmentProviders } from '@angular/core';
-import {
-  FetchProgressBackend,
-  FetchProgressBackendConfig,
-} from './fetch-progress-backend';
+import { FetchProgressBackend, FetchProgressBackendConfig } from './fetch-progress-backend';
 
 /**
  * Provides the FetchProgressBackend as Angular environment providers.
@@ -46,9 +43,7 @@ import {
  * @param config - Optional configuration for the fetch backend
  * @returns Environment providers for the FetchProgressBackend
  */
-export function withFetchProgress(
-  config?: FetchProgressBackendConfig
-): EnvironmentProviders {
+export function withFetchProgress(config?: FetchProgressBackendConfig): EnvironmentProviders {
   return makeEnvironmentProviders([
     {
       provide: HttpBackend,

@@ -20,9 +20,7 @@ describe('providers', () => {
       expect(Array.isArray(providers)).toBe(true);
       expect(providers.length).toBeGreaterThan(0);
 
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
       expect(httpBackendProvider).toBeDefined();
     });
 
@@ -30,9 +28,7 @@ describe('providers', () => {
       const result = withFetchProgress();
       const providers = (result as any).ɵproviders;
 
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
 
       expect(httpBackendProvider.useFactory).toBeDefined();
       const instance = httpBackendProvider.useFactory();
@@ -50,9 +46,7 @@ describe('providers', () => {
       const result = withFetchProgress(config);
       const providers = (result as any).ɵproviders;
 
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
 
       const instance = httpBackendProvider.useFactory();
       expect(instance).toBeInstanceOf(FetchProgressBackend);
@@ -62,9 +56,7 @@ describe('providers', () => {
       const result = withFetchProgress({ credentials: 'omit' });
       const providers = (result as any).ɵproviders;
 
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
 
       const instance = httpBackendProvider.useFactory();
       expect(instance).toBeInstanceOf(FetchProgressBackend);
@@ -74,9 +66,7 @@ describe('providers', () => {
       const result = withFetchProgress({});
       const providers = (result as any).ɵproviders;
 
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
 
       const instance = httpBackendProvider.useFactory();
       expect(instance).toBeInstanceOf(FetchProgressBackend);
@@ -86,9 +76,7 @@ describe('providers', () => {
       const result = withFetchProgress(undefined);
       const providers = (result as any).ɵproviders;
 
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
 
       const instance = httpBackendProvider.useFactory();
       expect(instance).toBeInstanceOf(FetchProgressBackend);
@@ -162,18 +150,12 @@ describe('providers', () => {
 
   describe('configuration options', () => {
     it('should support all credential options', () => {
-      const credentialOptions: RequestCredentials[] = [
-        'omit',
-        'same-origin',
-        'include',
-      ];
+      const credentialOptions: RequestCredentials[] = ['omit', 'same-origin', 'include'];
 
       credentialOptions.forEach((credentials) => {
         const result = withFetchProgress({ credentials });
         const providers = (result as any).ɵproviders;
-        const httpBackendProvider = providers.find(
-          (p: any) => p.provide === HttpBackend
-        );
+        const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
         const instance = httpBackendProvider.useFactory();
         expect(instance).toBeInstanceOf(FetchProgressBackend);
       });
@@ -185,9 +167,7 @@ describe('providers', () => {
       chunkSizes.forEach((uploadChunkSize) => {
         const result = withFetchProgress({ uploadChunkSize });
         const providers = (result as any).ɵproviders;
-        const httpBackendProvider = providers.find(
-          (p: any) => p.provide === HttpBackend
-        );
+        const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
         const instance = httpBackendProvider.useFactory();
         expect(instance).toBeInstanceOf(FetchProgressBackend);
       });
@@ -197,9 +177,7 @@ describe('providers', () => {
       [true, false].forEach((trackUploadProgress) => {
         const result = withFetchProgress({ trackUploadProgress });
         const providers = (result as any).ɵproviders;
-        const httpBackendProvider = providers.find(
-          (p: any) => p.provide === HttpBackend
-        );
+        const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
         const instance = httpBackendProvider.useFactory();
         expect(instance).toBeInstanceOf(FetchProgressBackend);
       });
@@ -209,9 +187,7 @@ describe('providers', () => {
       [true, false].forEach((trackDownloadProgress) => {
         const result = withFetchProgress({ trackDownloadProgress });
         const providers = (result as any).ɵproviders;
-        const httpBackendProvider = providers.find(
-          (p: any) => p.provide === HttpBackend
-        );
+        const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
         const instance = httpBackendProvider.useFactory();
         expect(instance).toBeInstanceOf(FetchProgressBackend);
       });
@@ -226,12 +202,9 @@ describe('providers', () => {
       });
 
       const providers = (result as any).ɵproviders;
-      const httpBackendProvider = providers.find(
-        (p: any) => p.provide === HttpBackend
-      );
+      const httpBackendProvider = providers.find((p: any) => p.provide === HttpBackend);
       const instance = httpBackendProvider.useFactory();
       expect(instance).toBeInstanceOf(FetchProgressBackend);
     });
   });
 });
-

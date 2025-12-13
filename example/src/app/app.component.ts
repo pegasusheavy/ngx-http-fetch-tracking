@@ -1,11 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {
-  HttpClient,
-  HttpEventType,
-  HttpEvent,
-  HttpProgressEvent,
-} from '@angular/common/http';
+import { HttpClient, HttpEventType, HttpEvent, HttpProgressEvent } from '@angular/common/http';
 
 interface UploadState {
   id: string;
@@ -76,9 +71,11 @@ interface UploadState {
                 @for (size of dataSizes; track size.value) {
                   <button
                     class="px-4 py-2 text-sm rounded-md border transition-all"
-                    [class]="selectedSize() === size.value
-                      ? 'bg-sky-500/10 border-sky-500 text-sky-400'
-                      : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:border-slate-600 hover:text-slate-300'"
+                    [class]="
+                      selectedSize() === size.value
+                        ? 'bg-sky-500/10 border-sky-500 text-sky-400'
+                        : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:border-slate-600 hover:text-slate-300'
+                    "
                     (click)="selectedSize.set(size.value)"
                   >
                     {{ size.label }}
@@ -107,26 +104,32 @@ interface UploadState {
             @for (upload of uploads(); track upload.id) {
               <div
                 class="p-5 rounded-xl border transition-all"
-                [class]="upload.status === 'success'
-                  ? 'bg-emerald-500/5 border-emerald-500/40'
-                  : upload.status === 'error'
-                  ? 'bg-red-500/5 border-red-500/40'
-                  : 'bg-slate-800/60 border-slate-700'"
+                [class]="
+                  upload.status === 'success'
+                    ? 'bg-emerald-500/5 border-emerald-500/40'
+                    : upload.status === 'error'
+                      ? 'bg-red-500/5 border-red-500/40'
+                      : 'bg-slate-800/60 border-slate-700'
+                "
               >
                 <div class="flex items-center gap-4 mb-3">
                   <!-- File Icon -->
                   <div
                     class="relative w-10 h-10 flex items-center justify-center"
-                    [class]="upload.status === 'success'
-                      ? 'text-emerald-500'
-                      : upload.status === 'error'
-                      ? 'text-red-500'
-                      : upload.status === 'uploading'
-                      ? 'text-sky-400'
-                      : 'text-slate-500'"
+                    [class]="
+                      upload.status === 'success'
+                        ? 'text-emerald-500'
+                        : upload.status === 'error'
+                          ? 'text-red-500'
+                          : upload.status === 'uploading'
+                            ? 'text-sky-400'
+                            : 'text-slate-500'
+                    "
                   >
                     @if (upload.status === 'uploading') {
-                      <div class="absolute inset-0 border-2 border-sky-400 rounded-full animate-pulse-ring"></div>
+                      <div
+                        class="absolute inset-0 border-2 border-sky-400 rounded-full animate-pulse-ring"
+                      ></div>
                     }
                     <i class="fa-solid fa-file text-xl relative"></i>
                   </div>
@@ -144,11 +147,15 @@ interface UploadState {
 
                   <!-- Status Icon -->
                   @if (upload.status === 'success') {
-                    <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+                    <div
+                      class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center"
+                    >
                       <i class="fa-solid fa-check"></i>
                     </div>
                   } @else if (upload.status === 'error') {
-                    <div class="w-7 h-7 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center">
+                    <div
+                      class="w-7 h-7 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center"
+                    >
                       <i class="fa-solid fa-xmark"></i>
                     </div>
                   }
@@ -164,7 +171,7 @@ interface UploadState {
                       ></div>
                     </div>
                     <span class="text-sm font-semibold text-sky-400 min-w-[45px] text-right">
-                      {{ upload.progress | number:'1.0-0' }}%
+                      {{ upload.progress | number: '1.0-0' }}%
                     </span>
                   </div>
                 }
@@ -186,8 +193,12 @@ interface UploadState {
             <i class="fa-solid fa-code text-violet-400"></i> Quick Start
           </h2>
 
-          <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 mb-4 font-mono">
-            <code class="flex-1 text-emerald-400 text-sm">pnpm add @pegasusheavy/ngx-http-fetch-tracking</code>
+          <div
+            class="flex items-center bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 mb-4 font-mono"
+          >
+            <code class="flex-1 text-emerald-400 text-sm"
+              >pnpm add @pegasusheavy/ngx-http-fetch-tracking</code
+            >
             <button
               class="p-1.5 rounded text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors"
               (click)="copyToClipboard('pnpm add @pegasusheavy/ngx-http-fetch-tracking')"
@@ -199,26 +210,34 @@ interface UploadState {
           <div class="flex gap-1 mb-0">
             <button
               class="px-4 py-2 text-xs font-medium rounded-t-lg border border-b-0 transition-colors"
-              [class]="activeTab() === 'config'
-                ? 'bg-slate-900 border-slate-800 text-sky-400'
-                : 'bg-transparent border-transparent text-slate-500 hover:text-slate-400'"
+              [class]="
+                activeTab() === 'config'
+                  ? 'bg-slate-900 border-slate-800 text-sky-400'
+                  : 'bg-transparent border-transparent text-slate-500 hover:text-slate-400'
+              "
               (click)="activeTab.set('config')"
             >
               <i class="fa-solid fa-gear mr-1"></i> app.config.ts
             </button>
             <button
               class="px-4 py-2 text-xs font-medium rounded-t-lg border border-b-0 transition-colors"
-              [class]="activeTab() === 'component'
-                ? 'bg-slate-900 border-slate-800 text-sky-400'
-                : 'bg-transparent border-transparent text-slate-500 hover:text-slate-400'"
+              [class]="
+                activeTab() === 'component'
+                  ? 'bg-slate-900 border-slate-800 text-sky-400'
+                  : 'bg-transparent border-transparent text-slate-500 hover:text-slate-400'
+              "
               (click)="activeTab.set('component')"
             >
               <i class="fa-solid fa-cube mr-1"></i> component.ts
             </button>
           </div>
 
-          <div class="bg-slate-900 border border-slate-800 rounded-b-xl rounded-tr-xl p-5 overflow-x-auto">
-            <pre class="text-sm font-mono text-slate-200 leading-relaxed"><code>{{ activeTab() === 'config' ? configCode : componentCode }}</code></pre>
+          <div
+            class="bg-slate-900 border border-slate-800 rounded-b-xl rounded-tr-xl p-5 overflow-x-auto"
+          >
+            <pre
+              class="text-sm font-mono text-slate-200 leading-relaxed"
+            ><code>{{ activeTab() === 'config' ? configCode : componentCode }}</code></pre>
           </div>
         </section>
 
@@ -230,7 +249,9 @@ interface UploadState {
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             @for (feature of features; track feature.title) {
-              <div class="p-5 bg-slate-800/40 border border-slate-700 rounded-xl hover:border-slate-600 hover:-translate-y-1 transition-all group">
+              <div
+                class="p-5 bg-slate-800/40 border border-slate-700 rounded-xl hover:border-slate-600 hover:-translate-y-1 transition-all group"
+              >
                 <div class="text-3xl mb-3 group-hover:scale-110 transition-transform">
                   <i [class]="feature.icon"></i>
                 </div>
@@ -248,13 +269,25 @@ interface UploadState {
           <i class="fa-regular fa-copyright"></i> 2025 Pegasus Heavy Industries • MIT License
         </p>
         <p class="text-sm space-x-4">
-          <a href="https://github.com/pegasusheavy/ngx-http-fetch-tracking" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">
+          <a
+            href="https://github.com/pegasusheavy/ngx-http-fetch-tracking"
+            target="_blank"
+            class="text-slate-400 hover:text-sky-400 transition-colors"
+          >
             <i class="fa-brands fa-github mr-1"></i>Source
           </a>
-          <a href="https://github.com/pegasusheavy/ngx-http-fetch-tracking/issues" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">
+          <a
+            href="https://github.com/pegasusheavy/ngx-http-fetch-tracking/issues"
+            target="_blank"
+            class="text-slate-400 hover:text-sky-400 transition-colors"
+          >
             <i class="fa-solid fa-bug mr-1"></i>Issues
           </a>
-          <a href="https://www.npmjs.com/package/@pegasusheavy/ngx-http-fetch-tracking" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">
+          <a
+            href="https://www.npmjs.com/package/@pegasusheavy/ngx-http-fetch-tracking"
+            target="_blank"
+            class="text-slate-400 hover:text-sky-400 transition-colors"
+          >
             <i class="fa-brands fa-npm mr-1"></i>npm
           </a>
         </p>
@@ -282,17 +315,20 @@ export class AppComponent {
     {
       icon: 'fa-solid fa-satellite-dish text-sky-400',
       title: 'Fetch API Native',
-      description: "Works with Angular's modern Fetch backend introduced in v17+. No XMLHttpRequest fallback needed.",
+      description:
+        "Works with Angular's modern Fetch backend introduced in v17+. No XMLHttpRequest fallback needed.",
     },
     {
       icon: 'fa-solid fa-chart-line text-emerald-400',
       title: 'Real Progress Events',
-      description: 'Emits standard HttpUploadProgressEvent and HttpDownloadProgressEvent as data streams.',
+      description:
+        'Emits standard HttpUploadProgressEvent and HttpDownloadProgressEvent as data streams.',
     },
     {
       icon: 'fa-solid fa-plug text-violet-400',
       title: 'Drop-in Replacement',
-      description: 'Just add withFetchProgress() to your providers. No changes to your existing HttpClient code.',
+      description:
+        'Just add withFetchProgress() to your providers. No changes to your existing HttpClient code.',
     },
     {
       icon: 'fa-solid fa-sliders text-amber-400',
@@ -307,7 +343,8 @@ export class AppComponent {
     {
       icon: 'fa-solid fa-shield-halved text-cyan-400',
       title: 'TypeScript First',
-      description: 'Full type definitions included. Enjoy complete IntelliSense support in your IDE.',
+      description:
+        'Full type definitions included. Enjoy complete IntelliSense support in your IDE.',
     },
   ];
 
