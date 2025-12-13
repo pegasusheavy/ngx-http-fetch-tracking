@@ -1,6 +1,6 @@
 # ngx-http-fetch-tracking Demo
 
-This is the demo application for `ngx-http-fetch-tracking`, deployed to GitHub Pages.
+This is the demo application for `@pegasusheavy/ngx-http-fetch-tracking`, deployed to GitHub Pages.
 
 **Live Demo:** https://pegasusheavy.github.io/ngx-http-fetch-tracking/
 

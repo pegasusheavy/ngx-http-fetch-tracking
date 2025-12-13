@@ -1,5 +1,5 @@
 {
-  "name": "ngx-http-fetch-tracking",
+  "name": "@pegasusheavy/ngx-http-fetch-tracking",
   "version": "0.1.0",
   "description": "Angular library providing upload progress tracking for the Fetch API backend",
   "main": "dist/index.js",
@@ -27,6 +27,14 @@
   ],
   "author": "Pegasus Heavy Industries",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pegasusheavy/ngx-http-fetch-tracking.git"
+  },
+  "homepage": "https://pegasusheavy.github.io/ngx-http-fetch-tracking/",
+  "bugs": {
+    "url": "https://github.com/pegasusheavy/ngx-http-fetch-tracking/issues"
+  },
   "packageManager": "pnpm@10.18.0",
   "peerDependencies": {
     "@angular/common": ">=17.0.0",

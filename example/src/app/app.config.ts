@@ -1,6 +1,6 @@
 import { ApplicationConfig } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { withFetchProgress } from 'ngx-http-fetch-tracking';
+import { withFetchProgress } from '@pegasusheavy/ngx-http-fetch-tracking';
 
 export const appConfig: ApplicationConfig = {
   providers: [

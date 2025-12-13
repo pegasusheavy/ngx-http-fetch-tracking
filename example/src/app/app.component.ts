@@ -76,7 +76,7 @@ interface UploadState {
             GitHub
           </a>
           <a
-            href="https://www.npmjs.com/package/ngx-http-fetch-tracking"
+            href="https://www.npmjs.com/package/@pegasusheavy/ngx-http-fetch-tracking"
             target="_blank"
             class="inline-flex items-center gap-2 px-4 py-2 bg-slate-800/80 border border-slate-700 rounded-lg text-slate-200 text-sm font-medium hover:border-red-500/50 hover:bg-slate-700/80 transition-all hover:-translate-y-0.5"
           >
@@ -234,10 +234,10 @@ interface UploadState {
           </h2>
 
           <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg px-4 py-3 mb-4 font-mono">
-            <code class="flex-1 text-emerald-400 text-sm">pnpm add ngx-http-fetch-tracking</code>
+            <code class="flex-1 text-emerald-400 text-sm">pnpm add @pegasusheavy/ngx-http-fetch-tracking</code>
             <button
               class="p-1.5 rounded text-slate-500 hover:text-slate-300 hover:bg-slate-800 transition-colors"
-              (click)="copyToClipboard('pnpm add ngx-http-fetch-tracking')"
+              (click)="copyToClipboard('pnpm add @pegasusheavy/ngx-http-fetch-tracking')"
             >
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
@@ -298,7 +298,7 @@ interface UploadState {
           <span class="text-slate-600 mx-2">•</span>
           <a href="https://github.com/pegasusheavy/ngx-http-fetch-tracking/issues" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">Issues</a>
           <span class="text-slate-600 mx-2">•</span>
-          <a href="https://www.npmjs.com/package/ngx-http-fetch-tracking" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">npm</a>
+          <a href="https://www.npmjs.com/package/@pegasusheavy/ngx-http-fetch-tracking" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">npm</a>
         </p>
       </footer>
     </div>
@@ -356,7 +356,7 @@ export class AppComponent {
   configCode = `// app.config.ts
 import { ApplicationConfig } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
-import { withFetchProgress } from 'ngx-http-fetch-tracking';
+import { withFetchProgress } from '@pegasusheavy/ngx-http-fetch-tracking';
 
 export const appConfig: ApplicationConfig = {
   providers: [
