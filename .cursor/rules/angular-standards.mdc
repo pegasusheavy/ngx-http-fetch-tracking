@@ -51,10 +51,10 @@ Use signals for reactive state instead of BehaviorSubject or component propertie
 export class UserComponent {
   name = signal('');
   count = signal(0);
-  
+
   // Computed values
   displayName = computed(() => `User: ${this.name()}`);
-  
+
   // Update signal
   increment() {
     this.count.update(c => c + 1);
@@ -173,13 +173,13 @@ Use signal-based inputs and outputs.
 export class ItemComponent {
   // Required input
   item = input.required<Item>();
-  
+
   // Optional input with default
   disabled = input(false);
-  
+
   // Output
   selected = output<Item>();
-  
+
   onSelect() {
     this.selected.emit(this.item());
   }
@@ -219,13 +219,13 @@ Use functional interceptors and the Fetch backend.
 // Functional interceptor
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = inject(AuthService).token();
-  
+
   if (token) {
     req = req.clone({
       setHeaders: { Authorization: `Bearer ${token}` },
     });
   }
-  
+
   return next(req);
 };
 

@@ -1,0 +1,205 @@
+---
+description: Git-flow branching strategy and workflow
+globs:
+alwaysApply: true
+---
+
+# Git-Flow Branching Strategy
+
+Follow the git-flow branching model for all development work.
+
+## Branch Types
+
+### Main Branches
+
+| Branch | Purpose |
+|--------|---------|
+| `main` | Production-ready code. Always deployable. |
+| `develop` | Integration branch for features. Next release candidate. |
+
+### Supporting Branches
+
+| Branch | Pattern | Created From | Merges Into |
+|--------|---------|--------------|-------------|
+| Feature | `feature/*` | `develop` | `develop` |
+| Release | `release/*` | `develop` | `main` and `develop` |
+| Hotfix | `hotfix/*` | `main` | `main` and `develop` |
+
+## Branch Naming Conventions
+
+```bash
+# Features - new functionality
+feature/add-upload-progress
+feature/user-authentication
+feature/JIRA-123-dashboard-redesign
+
+# Releases - preparing for production
+release/1.0.0
+release/2.1.0
+
+# Hotfixes - urgent production fixes
+hotfix/fix-login-crash
+hotfix/1.0.1
+hotfix/security-patch
+```
+
+## Workflow Commands
+
+### Starting a New Feature
+
+```bash
+# Create feature branch from develop
+git checkout develop
+git pull origin develop
+git checkout -b feature/my-feature
+
+# Work on feature...
+git add .
+git commit -m "feat: implement my feature"
+
+# Push feature branch
+git push -u origin feature/my-feature
+```
+
+### Completing a Feature
+
+```bash
+# Update develop and merge
+git checkout develop
+git pull origin develop
+git merge --no-ff feature/my-feature
+git push origin develop
+
+# Delete feature branch
+git branch -d feature/my-feature
+git push origin --delete feature/my-feature
+```
+
+### Creating a Release
+
+```bash
+# Create release branch from develop
+git checkout develop
+git pull origin develop
+git checkout -b release/1.0.0
+
+# Bump version, update changelog, final fixes...
+git commit -m "chore: bump version to 1.0.0"
+
+# Merge to main
+git checkout main
+git merge --no-ff release/1.0.0
+git tag -a v1.0.0 -m "Release 1.0.0"
+git push origin main --tags
+
+# Merge back to develop
+git checkout develop
+git merge --no-ff release/1.0.0
+git push origin develop
+
+# Delete release branch
+git branch -d release/1.0.0
+```
+
+### Creating a Hotfix
+
+```bash
+# Create hotfix from main
+git checkout main
+git pull origin main
+git checkout -b hotfix/critical-bug
+
+# Fix the bug...
+git commit -m "fix: resolve critical bug"
+
+# Merge to main
+git checkout main
+git merge --no-ff hotfix/critical-bug
+git tag -a v1.0.1 -m "Hotfix 1.0.1"
+git push origin main --tags
+
+# Merge to develop
+git checkout develop
+git merge --no-ff hotfix/critical-bug
+git push origin develop
+
+# Delete hotfix branch
+git branch -d hotfix/critical-bug
+```
+
+## Commit Message Format
+
+Follow conventional commits within git-flow:
+
+```bash
+# Features (on feature/* branches)
+feat: add user authentication
+feat(api): implement upload endpoint
+
+# Fixes (on hotfix/* or feature/* branches)
+fix: resolve login crash on iOS
+fix(upload): handle network timeout
+
+# Releases (on release/* branches)
+chore: bump version to 2.0.0
+docs: update changelog for 2.0.0
+
+# Other types
+refactor: simplify progress tracking logic
+test: add unit tests for stream utilities
+build: update dependencies
+ci: add release workflow
+```
+
+## Pull Request Guidelines
+
+1. **Feature PRs** → Target `develop` branch
+2. **Release PRs** → Target `main` branch (also merge back to `develop`)
+3. **Hotfix PRs** → Target `main` branch (also merge back to `develop`)
+
+### PR Title Format
+
+```
+[BRANCH-TYPE] Brief description
+
+Examples:
+[FEATURE] Add upload progress tracking
+[RELEASE] Version 1.0.0
+[HOTFIX] Fix authentication bypass
+```
+
+## Visual Overview
+
+```
+main     ─────●─────────────────●─────────●─────────
+              │                 │         │
+              │    release/1.0  │         │ hotfix/1.0.1
+              │    ┌────────────┘         └────┐
+              │    │                           │
+develop ──●───●────●───●───●───●───────────────●───●──
+          │        │   │   │   │               │
+          │        │   │   │   │               │
+feature/a ├────────┘   │   │   │               │
+feature/b              └───┘   │               │
+feature/c                      └───────────────┘
+```
+
+## Rules for This Repository
+
+1. **Never commit directly to `main`** - Always use PRs
+2. **Keep `develop` stable** - Run tests before merging
+3. **Use `--no-ff` merges** - Preserve branch history
+4. **Tag all releases** - Use semantic versioning (v1.0.0)
+5. **Delete merged branches** - Keep the repo clean
+6. **Rebase feature branches** - Keep history linear within features
+
+## When to Use Each Branch
+
+| Scenario | Branch Type |
+|----------|-------------|
+| New feature or enhancement | `feature/*` |
+| Bug fix (non-urgent) | `feature/*` |
+| Preparing a release | `release/*` |
+| Urgent production bug | `hotfix/*` |
+| Experimental work | `feature/experimental-*` |
+| Documentation updates | `feature/docs-*` or direct to `develop` |
