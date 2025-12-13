@@ -1,0 +1,202 @@
+---
+description: Conventional commit message format and guidelines
+globs:
+alwaysApply: true
+---
+
+# Commit Message Guidelines
+
+Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification for all commit messages.
+
+## Format
+
+```
+<type>(<scope>): <subject>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+## Types
+
+| Type | Description | Example |
+|------|-------------|---------|
+| `feat` | New feature | `feat: add upload progress tracking` |
+| `fix` | Bug fix | `fix: resolve memory leak in stream handler` |
+| `docs` | Documentation only | `docs: update API documentation` |
+| `style` | Code style (formatting, semicolons) | `style: fix indentation in component` |
+| `refactor` | Code change that neither fixes bug nor adds feature | `refactor: simplify progress calculation` |
+| `perf` | Performance improvement | `perf: optimize chunk processing` |
+| `test` | Adding or updating tests | `test: add unit tests for providers` |
+| `build` | Build system or dependencies | `build: update Angular to v19` |
+| `ci` | CI/CD configuration | `ci: add GitHub Actions workflow` |
+| `chore` | Other changes (tooling, config) | `chore: update .gitignore` |
+| `revert` | Reverting a previous commit | `revert: revert "feat: add feature"` |
+
+## Subject Line Rules
+
+1. **Use imperative mood** - "add" not "added" or "adds"
+2. **Lowercase** - Start with lowercase letter
+3. **No period** - Don't end with a period
+4. **Max 50-72 characters** - Keep it concise
+5. **Complete the sentence** - "This commit will..."
+
+```bash
+# ✅ Good
+feat: add upload progress tracking
+fix: handle null response body
+docs: update installation instructions
+
+# ❌ Bad
+feat: Added upload progress tracking    # Past tense
+Fix: Handle null response body          # Capitalized
+docs: update installation instructions. # Period at end
+feat: this commit adds a new feature for tracking upload progress  # Too long
+```
+
+## Scope (Optional)
+
+Scope provides context about what part of the codebase is affected:
+
+```bash
+feat(api): add new endpoint for file upload
+fix(ui): correct button alignment
+test(backend): add integration tests
+refactor(core): simplify dependency injection
+```
+
+Common scopes for this project:
+- `api` - API/HTTP related changes
+- `core` - Core library functionality
+- `stream` - Stream progress utilities
+- `providers` - Angular providers
+- `example` - Example application
+- `ci` - CI/CD workflows
+- `deps` - Dependencies
+
+## Body (Optional)
+
+Use the body to explain **what** and **why**, not how:
+
+```bash
+fix(stream): handle empty response body
+
+The stream handler was throwing an error when the response
+body was null. This occurred during 204 No Content responses.
+
+Now we check for null before attempting to read the stream.
+```
+
+## Footer (Optional)
+
+### Breaking Changes
+
+```bash
+feat(api): change default chunk size
+
+BREAKING CHANGE: Default chunk size changed from 64KB to 32KB.
+Update your configuration if you rely on the previous default.
+```
+
+### Issue References
+
+```bash
+fix(upload): resolve timeout on large files
+
+Fixes #123
+Closes #456
+Refs #789
+```
+
+## Multi-line Commits
+
+```bash
+git commit -m "feat(stream): add progress callback support
+
+- Add ProgressCallback type for tracking
+- Implement createProgressStream function
+- Add wrapStreamWithProgress utility
+
+This enables real-time upload progress tracking through
+the Fetch API by wrapping request bodies in ReadableStreams.
+
+Closes #42"
+```
+
+## Examples by Type
+
+### Features
+```bash
+feat: add download progress tracking
+feat(api): implement retry logic for failed requests
+feat(ui): add drag-and-drop file upload
+```
+
+### Bug Fixes
+```bash
+fix: prevent duplicate progress events
+fix(stream): handle stream cancellation properly
+fix(providers): correct dependency injection order
+```
+
+### Documentation
+```bash
+docs: add API reference
+docs(readme): update installation steps
+docs: add contributing guidelines
+```
+
+### Refactoring
+```bash
+refactor: extract stream utilities to separate file
+refactor(core): use signals instead of BehaviorSubject
+refactor: rename FetchBackend to FetchProgressBackend
+```
+
+### Tests
+```bash
+test: add unit tests for stream-progress
+test(e2e): add upload flow integration test
+test: increase coverage to 90%
+```
+
+### Build/CI
+```bash
+build: upgrade to Angular 19
+build(deps): update vitest to v2.1.9
+ci: add automated release workflow
+ci: configure Husky pre-commit hooks
+```
+
+## Commitlint Validation
+
+This project uses commitlint to enforce these rules. Invalid commits will be rejected:
+
+```bash
+# These will fail:
+git commit -m "updated readme"           # No type
+git commit -m "Feat: add feature"        # Capitalized type
+git commit -m "feat add feature"         # Missing colon
+git commit -m "feat:"                    # Empty subject
+
+# These will pass:
+git commit -m "feat: add new feature"
+git commit -m "fix(api): handle edge case"
+```
+
+## Quick Reference
+
+```bash
+# Simple commit
+git commit -m "feat: add progress tracking"
+
+# With scope
+git commit -m "fix(stream): handle null body"
+
+# With body (use editor)
+git commit
+
+# Amend last commit message
+git commit --amend -m "fix: correct typo in error message"
+```
