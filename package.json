@@ -1,6 +1,6 @@
 {
   "name": "@pegasusheavy/ngx-http-fetch-tracking",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Angular library providing upload progress tracking for the Fetch API backend",
   "main": "dist/index.js",
